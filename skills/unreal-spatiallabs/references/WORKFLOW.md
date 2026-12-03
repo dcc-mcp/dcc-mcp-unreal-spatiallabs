@@ -116,7 +116,7 @@ It never authorizes the agent to accept vendor terms or enlarge the suite.
 From the repository root, prepare a plan with the reviewed UTF-8 specification:
 
 ```powershell
-python scripts/software_runner.py prepare SPEC.json | Set-Content -LiteralPath PLAN.json -Encoding utf8
+python skills/unreal-spatiallabs/scripts/software_runner.py prepare SPEC.json | Set-Content -LiteralPath PLAN.json -Encoding utf8
 ```
 
 This is read-only plan preparation. The specification's top-level keys are
@@ -128,10 +128,11 @@ an upper bound. Preparation does not dispatch calls or confer execution authorit
 The corresponding MCP signature is
 `prepare_software_plan(project_path, instance_id, steps, max_attempts=1, instance_short=None)`.
 
-After reviewing the JSON, the authorized human opens a visible terminal and runs:
+After reviewing the JSON, the authorized human opens a visible terminal at the
+repository root and runs:
 
 ```powershell
-python scripts/software_runner.py run PLAN.json
+python skills/unreal-spatiallabs/scripts/software_runner.py run PLAN.json
 ```
 
 The human must type the exact `RUN SOFTWARE CHECKS <plan-hash>` phrase displayed
